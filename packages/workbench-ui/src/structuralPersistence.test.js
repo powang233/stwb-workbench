@@ -1,0 +1,10 @@
+import {describe,expect,it} from "vitest";
+import {restoreProjectState,serializeProject,refreshStructuralRuntime} from "./coreAdapter.js";
+import {createCurrentProjectState} from "./projectSchema.js";
+const structural={reviewLearning:[{id:"l"}],structuralRoleEvidenceLedger:{version:1,entries:[{id:"r"}]},structuralBatchAudit:[{id:"x"}]};
+describe("structural learning persistence",()=>{
+ it("round trips every structural learning field",()=>{const project=createCurrentProjectState({projectHash:"p",documents:[],analysis:{},snapshots:{},entityCandidates:{},decisionLog:{},reviewQueue:{},commandIntentHistory:{},commandSlotHistory:{},...structural});const restored=restoreProjectState(serializeProject(project)).project;for(const key of Object.keys(structural))expect(restored[key]).toEqual(structural[key]);});
+ it("does not persist recomputed structural observations and clusters",()=>{const project=createCurrentProjectState({projectHash:"p",documents:[],analysis:{},snapshots:{},entityCandidates:{},decisionLog:{},reviewQueue:{},commandIntentHistory:{},commandSlotHistory:{},...structural,structuralObservations:[{id:"o"}],structuralClusters:[{id:"c"}],structuralCacheMeta:{documentsHash:"h",observerVersion:1,clusterVersion:1}});const restored=restoreProjectState(serializeProject(project)).project;expect(restored.structuralObservations).toEqual([]);expect(restored.structuralClusters).toEqual([]);expect(restored.structuralCacheMeta).toBeNull();});
+ it("rejects obsolete snapshots instead of migrating defaults",()=>{expect(()=>restoreProjectState({version:2,projectHash:"p"})).toThrow("快照版本不匹配");});
+ it("invalidates structural cache when document text changes",()=>{const first=refreshStructuralRuntime({documents:[{id:"d",document:{text:"#say 杏,"}}]});const second=refreshStructuralRuntime({...first,documents:[{id:"d",document:{text:"#say 爽,"}}]});expect(second.structuralCacheMeta.documentsHash).not.toBe(first.structuralCacheMeta.documentsHash);expect(second.structuralObservations.some(item=>item.value==="爽")).toBe(true);});
+});

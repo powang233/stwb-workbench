@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+const adapter=fs.readFileSync('packages/workbench-ui/src/coreAdapter.js','utf8');
+const schema=fs.readFileSync('packages/workbench-ui/src/projectSchema.js','utf8');
+const tests=[];const check=(ok,message)=>tests.push({ok,message});
+check(adapter.includes('receiptId:`receipt-${decision.id}`'),'学习回执 ID 与审核决定 ID 稳定关联');
+check(adapter.includes('decisionId:decision.id'),'回执保留来源决定 ID');
+check(adapter.includes('itemId,action'),'回执保留审核项与动作');
+check(adapter.includes('evidenceSource'),'回执保留人工或批量证据来源');
+check(adapter.includes('reason'),'回执保留人工审核理由');
+check(adapter.includes('sourceShape:item.unknown?.shape'),'回执保留来源结构形状');
+check(adapter.includes('sourceSamples:[...(item.unknown?.samples||[])].slice(0,5)'),'回执保留有限来源样本');
+check(adapter.includes('affectedDocuments:[...affectedDocuments]'),'回执保留受影响文档集合');
+check(adapter.includes('affectedItems:item.projectImpact?.executableMatches'),'回执保留预计影响项数量');
+check(adapter.includes('reasoning:{positiveEvidence'),'回执保留正反证据与阈值');
+check(adapter.includes('individualReviewSnapshots'),'单项审核前保存可回滚快照');
+check(adapter.includes('learningReceipts:(project.learningReceipts||[]).slice'),'撤销审核同步回滚学习回执');
+check(schema.includes('learningReceipts'),'项目快照协议包含学习回执');
+const failed=tests.filter(x=>!x.ok),report={schema:'stwb.learning-receipt-contract.v1',ok:failed.length===0,passed:tests.length-failed.length,failed:failed.length,tests};fs.mkdirSync('verify-results',{recursive:true});fs.writeFileSync('verify-results/learning-receipt-contract.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(failed.length)process.exit(1);

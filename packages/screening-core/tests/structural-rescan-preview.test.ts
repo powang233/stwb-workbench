@@ -1,0 +1,9 @@
+import {describe,expect,it} from "vitest";import {bindManualReviewToStructuralCluster,clusterStructuralObservations,observeDocumentStructure,previewStructuralRuleRescan} from "../src/index.js";
+const text=`#say 美桜,
+「台詞」
+#say 杏,
+「台詞」
+#say 爽,
+「台詞」
+#face file=image/fsu/se103`;
+describe("structural rescan preview",()=>{it("previews protected candidates from one reviewed speaker without mutating screening",()=>{const observations=observeDocumentStructure("d",text),clusters=clusterStructuralObservations(observations).clusters,target=observations.find(x=>x.value==="美桜")!,bound=bindManualReviewToStructuralCluster(undefined,observations,clusters,{itemId:"r",role:"SPEAKER",projectHash:"p",documentId:"d",start:target.valueStart,end:target.valueEnd,reviewerId:"u"}),preview=previewStructuralRuleRescan(observations,clusters,bound.ledger);expect(preview.items.map(x=>x.value)).toEqual(["杏","爽"]);expect(preview.items.every(x=>x.effect==="ADD_PROTECTED"&&x.risk==="HIGH")).toBe(true);expect(preview.summary).toMatchObject({addProtected:2,addTranslatable:0,documents:1});});it("previews TEXT as translatable and ignores conflicting cluster roles",()=>{const observations=observeDocumentStructure("d",text),clusters=clusterStructuralObservations(observations).clusters,target=observations.find(x=>x.value==="美桜")!;let bound=bindManualReviewToStructuralCluster(undefined,observations,clusters,{itemId:"r",role:"TEXT",projectHash:"p",documentId:"d",start:target.valueStart,end:target.valueEnd,reviewerId:"u"});expect(previewStructuralRuleRescan(observations,clusters,bound.ledger).summary.addTranslatable).toBe(2);bound=bindManualReviewToStructuralCluster(bound.ledger,observations,clusters,{itemId:"r2",role:"SPEAKER",projectHash:"p",documentId:"d",start:target.valueStart,end:target.valueEnd,reviewerId:"u"});expect(previewStructuralRuleRescan(observations,clusters,bound.ledger).items).toEqual([]);});});

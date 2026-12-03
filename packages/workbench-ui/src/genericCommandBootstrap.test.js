@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import fs from "node:fs";
+describe("generic command bootstrap queue",()=>{const source=fs.readFileSync(new URL("./coreAdapter.js",import.meta.url),"utf8");it("creates review items for unlearned language-bearing command arguments",()=>{expect(source).toContain("buildGenericCommandReviewItems");expect(source).toContain('status:"GENERIC_COMMAND_ARGUMENT"');expect(source).toContain("buildCommandSlotFingerprint");});it("excludes numeric, resource-like and bare identifier arguments",()=>{expect(source).toContain("numeric||resourceLike||(!quoted&&identifier)||!hasLanguage");});});

@@ -1,0 +1,27 @@
+{
+  "name": "@stwb/screening-core",
+  "version": "1.1.1-dev.14",
+  "private": true,
+  "type": "module",
+  "description": "Pure-rule, lossless script text screening and symbol protection core",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "stwb-screen": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/cli.ts",
+    "benchmark": "node --expose-gc dist/benchmark.js"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "sideEffects": false
+}

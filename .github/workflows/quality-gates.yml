@@ -1,0 +1,87 @@
+name: Quality gates
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: "true"
+  NODE_VERSION: "22.12.0"
+  NPM_CONFIG_AUDIT: "false"
+  NPM_CONFIG_FUND: "false"
+  NPM_CONFIG_PRODUCTION: "false"
+
+jobs:
+  verify:
+    name: Locked install, tests, Vite build, release gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Report toolchain
+        run: |
+          node --version
+          npm --version
+
+      - name: Install locked dependencies
+        run: npm run ci:install
+
+      - name: Verify build environment
+        run: npm run check:env
+
+      - name: Verify clean build, type checks, tests and UI
+        run: npm run verify:clean
+
+      - name: Generate release manifest
+        run: npm run release:manifest
+
+      - name: Verify repository is unchanged by build
+        run: git diff --exit-code -- package.json package-lock.json packages scripts
+
+      - name: Stage release artifact
+        run: npm run release:stage
+
+      - name: Upload verified release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stwb-workbench-${{ github.sha }}
+          path: release/stwb-workbench-*.tgz
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  tag-gate:
+    name: Tag and package version gate
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require tag to match package version
+        shell: bash
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          test "${GITHUB_REF_NAME}" = "v${VERSION}" || {
+            echo "Tag ${GITHUB_REF_NAME} does not match package version v${VERSION}" >&2
+            exit 1
+          }

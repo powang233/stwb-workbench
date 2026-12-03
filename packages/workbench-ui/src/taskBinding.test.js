@@ -1,0 +1,5 @@
+import {describe,expect,it} from "vitest";
+import {taskBindingSnapshot,validateTaskBinding} from "./taskBinding.js";
+import {automationPolicyFingerprint} from "./automationPolicy.js";
+import {trialConfigurationFingerprint} from "./trialTranslation.js";
+describe("task runtime binding",()=>{it("rejects changed project and accepts exact bindings",()=>{const settings={provider:"p",endpoint:"e",model:"m",targetLanguage:"zh"};const project={projectHash:"p",automationPolicy:{},automationRun:{projectHash:"p",status:"REVIEW_COMPLETED",finishedAt:"r"}};project.automationRun.policyFingerprint=automationPolicyFingerprint(project.automationPolicy);const trial={status:"APPROVED",approvedAt:"t",samples:[{machineStatus:"VALIDATED",reviewStatus:"APPROVED"}],configurationFingerprint:trialConfigurationFingerprint(project,settings)};const task={...taskBindingSnapshot(project,trial,settings)};expect(validateTaskBinding(task,project,trial,settings).valid).toBe(true);expect(validateTaskBinding(task,{...project,projectHash:"changed"},trial,settings).issues).toContain("PROJECT_CHANGED")});});

@@ -1,0 +1,6 @@
+import {describe,expect,it} from "vitest";
+import {translationSingleModelDecision} from "./translationQualityReview.js";
+import {readFileSync} from "node:fs";
+const workspace=readFileSync(new URL("./TranslationWorkspace.jsx",import.meta.url),"utf8");
+const pass={semanticAccuracy:.99,termConsistency:1,styleConsistency:.98,confidence:.99,omissionDetected:false,additionDetected:false,sourceLanguageResidue:false,placeholderIntegrity:true,structureIntegrity:true,recommendedStatus:"APPROVE",reasons:[]};
+describe("translation review pass mode",()=>{it("defaults to one review request",()=>{expect(workspace).toContain('reviewPassMode||"SINGLE"');expect(workspace).toContain('reviewPassMode==="DUAL"')});it("uses a second request only in DUAL mode",()=>{expect(workspace).toContain(':review:2');expect(workspace.indexOf(':review:2')).toBeGreaterThan(workspace.indexOf('reviewPassMode==="DUAL"'))});it("keeps single-model auto approval conservative in balanced mode",()=>expect(translationSingleModelDecision(pass,{}, {mode:"BALANCED"}).tier).toBe("FAST_CONFIRM"));it("allows explicit high-throughput single-model approval at very high confidence",()=>expect(translationSingleModelDecision(pass,{}, {mode:"HIGH_THROUGHPUT"}).tier).toBe("AUTO_APPROVE"));});

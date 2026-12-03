@@ -1,0 +1,4 @@
+import {describe,expect,it} from "vitest";
+import {readFileSync} from "node:fs";
+const workspace=readFileSync(new URL("./TranslationWorkspace.jsx",import.meta.url),"utf8");
+describe("translation quality pipeline integration",()=>{it("runs two independent review passes after translation",()=>{expect(workspace).toContain(":review:1");expect(workspace).toContain(":review:2");expect(workspace).toContain("translationAutoApprovalDecision")});it("applies quality decisions through the audited adapter",()=>expect(workspace).toContain("applyTranslationQualityDecision"));it("keeps review opt-in and exposes policy modes",()=>{expect(workspace).toContain("autoQualityReview===true");expect(workspace).toContain("HIGH_THROUGHPUT");});it("does not discard translations when review fails",()=>expect(workspace).toContain("译文已保存，但模型审校失败"));});

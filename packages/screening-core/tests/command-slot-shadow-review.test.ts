@@ -1,0 +1,8 @@
+import {describe,expect,it} from "vitest";
+import {commandSlotShadowReviewMetrics,createCommandSlotShadowReviewLedger,recordCommandSlotShadowReview} from "../src/index.js";
+const evidence=(decision:"MATCH"|"REJECT"|"NEW_PATTERN",itemId:string,createdAt="2026-01-01T00:00:00.000Z")=>({id:`${decision}:${itemId}:${createdAt}`,sourcePatternId:"source:TEXT",candidatePatternId:"candidate",itemId,decision,projectHash:"p",documentId:"d",reviewerId:"u",createdAt});
+describe("command-slot shadow review ledger",()=>{
+ it("reports unverified precision before MATCH or REJECT reviews",()=>{expect(commandSlotShadowReviewMetrics(createCommandSlotShadowReviewLedger(),"source:TEXT")).toMatchObject({reviewed:0,matched:0,rejected:0,newPattern:0,precision:null});});
+ it("calculates precision only from MATCH and REJECT",()=>{let ledger=createCommandSlotShadowReviewLedger();ledger=recordCommandSlotShadowReview(ledger,evidence("MATCH","a"));ledger=recordCommandSlotShadowReview(ledger,evidence("MATCH","b"));ledger=recordCommandSlotShadowReview(ledger,evidence("REJECT","c"));ledger=recordCommandSlotShadowReview(ledger,evidence("NEW_PATTERN","d"));expect(commandSlotShadowReviewMetrics(ledger,"source:TEXT")).toMatchObject({reviewed:3,matched:2,rejected:1,newPattern:1,precision:2/3});});
+ it("keeps the final decision for the same source candidate and item",()=>{let ledger=createCommandSlotShadowReviewLedger();ledger=recordCommandSlotShadowReview(ledger,evidence("MATCH","a"));ledger=recordCommandSlotShadowReview(ledger,evidence("REJECT","a","2026-01-02T00:00:00.000Z"));expect(ledger.entries).toHaveLength(1);expect(commandSlotShadowReviewMetrics(ledger,"source:TEXT")).toMatchObject({reviewed:1,matched:0,rejected:1,precision:0});});
+});

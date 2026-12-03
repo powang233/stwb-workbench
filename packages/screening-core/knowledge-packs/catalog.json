@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "vn-generic",
+      "family": "scenario",
+      "extensions": [
+        "txt",
+        "scr",
+        "scenario"
+      ],
+      "lineComments": [
+        ";"
+      ],
+      "commandPrefixes": [
+        "#",
+        "@",
+        "*#"
+      ],
+      "labelShapes": [
+        "*name|",
+        "*name"
+      ],
+      "notes": "Generic visual-novel scenario structure; no engine-specific command meaning.",
+      "commandTemplates": [
+        {
+          "kind": "speaker-dialogue",
+          "token": "#say",
+          "separator": ",",
+          "open": "「",
+          "close": "」"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#vo"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#bg"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#bgm"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#se"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#date"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#set"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "#fade_in"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "@endtrans"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "*#chara"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "*#chara_scroll"
+        },
+        {
+          "kind": "protect-rest",
+          "token": "textbox"
+        }
+      ]
+    },
+    {
+      "id": "renpy",
+      "family": "scenario",
+      "extensions": [
+        "rpy"
+      ],
+      "lineComments": [
+        "#"
+      ],
+      "blockOpeners": [
+        "label",
+        "menu",
+        "screen",
+        "translate",
+        "python",
+        "init"
+      ],
+      "statementTokens": [
+        "scene",
+        "show",
+        "hide",
+        "with",
+        "play",
+        "stop",
+        "voice",
+        "jump",
+        "call",
+        "return",
+        "pause"
+      ],
+      "dialogueShapes": [
+        "speaker quoted-text",
+        "quoted-text"
+      ],
+      "notes": "Declarative hints for Ren'Py line/block structure."
+    },
+    {
+      "id": "kirikiri-kag",
+      "family": "scenario",
+      "extensions": [
+        "ks"
+      ],
+      "lineComments": [
+        ";"
+      ],
+      "commandPrefixes": [
+        "@"
+      ],
+      "tagPairs": [
+        [
+          "[",
+          "]"
+        ]
+      ],
+      "labelShapes": [
+        "*name|caption"
+      ],
+      "notes": "KAG scenario text with embedded tags and labels."
+    },
+    {
+      "id": "python",
+      "family": "programming",
+      "extensions": [
+        "py"
+      ],
+      "lineComments": [
+        "#"
+      ],
+      "stringDelimiters": [
+        "'",
+        "\"",
+        "'''",
+        "\"\"\""
+      ],
+      "blockOpeners": [
+        "if",
+        "elif",
+        "else",
+        "for",
+        "while",
+        "try",
+        "except",
+        "finally",
+        "with",
+        "def",
+        "class",
+        "match",
+        "case"
+      ],
+      "keywords": [
+        "return",
+        "yield",
+        "raise",
+        "import",
+        "from",
+        "pass",
+        "break",
+        "continue",
+        "global",
+        "nonlocal",
+        "assert",
+        "del",
+        "lambda",
+        "async",
+        "await"
+      ],
+      "notes": "Lexical and statement-shape hints; code strings are protected by default unless explicitly selected."
+    },
+    {
+      "id": "javascript-typescript",
+      "family": "programming",
+      "extensions": [
+        "js",
+        "jsx",
+        "ts",
+        "tsx",
+        "mjs",
+        "cjs"
+      ],
+      "lineComments": [
+        "//"
+      ],
+      "blockComments": [
+        [
+          "/*",
+          "*/"
+        ]
+      ],
+      "stringDelimiters": [
+        "'",
+        "\"",
+        "`"
+      ],
+      "blockOpeners": [
+        "if",
+        "else",
+        "for",
+        "while",
+        "switch",
+        "try",
+        "catch",
+        "finally",
+        "function",
+        "class"
+      ],
+      "keywords": [
+        "return",
+        "throw",
+        "import",
+        "export",
+        "const",
+        "let",
+        "var",
+        "async",
+        "await",
+        "yield",
+        "break",
+        "continue",
+        "new",
+        "typeof",
+        "instanceof"
+      ],
+      "notes": "ECMAScript/TypeScript lexical and statement-shape hints."
+    },
+    {
+      "id": "json-like",
+      "family": "data",
+      "extensions": [
+        "json",
+        "json5"
+      ],
+      "stringDelimiters": [
+        "\""
+      ],
+      "containerPairs": [
+        [
+          "{",
+          "}"
+        ],
+        [
+          "[",
+          "]"
+        ]
+      ],
+      "keyValueSeparator": ":",
+      "notes": "Quoted keys and values inside object/array containers."
+    },
+    {
+      "id": "markup-generic",
+      "family": "markup",
+      "extensions": [
+        "xml",
+        "html",
+        "htm",
+        "xhtml"
+      ],
+      "blockComments": [
+        [
+          "<!--",
+          "-->"
+        ]
+      ],
+      "tagPairs": [
+        [
+          "<",
+          ">"
+        ]
+      ],
+      "translatableAttributes": [
+        "title",
+        "alt",
+        "label",
+        "caption",
+        "tooltip",
+        "placeholder"
+      ],
+      "notes": "Generic markup syntax and common user-facing attributes."
+    },
+    {
+      "id": "c-family",
+      "family": "programming",
+      "extensions": [
+        "c",
+        "h",
+        "cc",
+        "cpp",
+        "cxx",
+        "hpp"
+      ],
+      "lineComments": [
+        "//"
+      ],
+      "blockComments": [
+        [
+          "/*",
+          "*/"
+        ]
+      ],
+      "stringDelimiters": [
+        "\"",
+        "'"
+      ],
+      "blockOpeners": [
+        "if",
+        "else",
+        "for",
+        "while",
+        "switch",
+        "class",
+        "struct",
+        "namespace"
+      ],
+      "keywords": [
+        "return",
+        "break",
+        "continue",
+        "goto",
+        "throw",
+        "try",
+        "catch",
+        "include",
+        "define"
+      ],
+      "notes": "C and C++ lexical/statement hints."
+    },
+    {
+      "id": "dotnet-java",
+      "family": "programming",
+      "extensions": [
+        "cs",
+        "java",
+        "kt",
+        "kts"
+      ],
+      "lineComments": [
+        "//"
+      ],
+      "blockComments": [
+        [
+          "/*",
+          "*/"
+        ]
+      ],
+      "stringDelimiters": [
+        "\"",
+        "'"
+      ],
+      "blockOpeners": [
+        "if",
+        "else",
+        "for",
+        "while",
+        "switch",
+        "try",
+        "catch",
+        "finally",
+        "class",
+        "interface",
+        "record",
+        "enum"
+      ],
+      "keywords": [
+        "return",
+        "throw",
+        "import",
+        "package",
+        "namespace",
+        "using",
+        "public",
+        "private",
+        "protected",
+        "static",
+        "async",
+        "await"
+      ],
+      "notes": "C#, Java and Kotlin family hints."
+    },
+    {
+      "id": "lua",
+      "family": "programming",
+      "extensions": [
+        "lua"
+      ],
+      "lineComments": [
+        "--"
+      ],
+      "blockComments": [
+        [
+          "--[[",
+          "]]"
+        ]
+      ],
+      "stringDelimiters": [
+        "\"",
+        "'",
+        "[["
+      ],
+      "blockOpeners": [
+        "if",
+        "for",
+        "while",
+        "function",
+        "repeat",
+        "do"
+      ],
+      "keywords": [
+        "then",
+        "else",
+        "elseif",
+        "end",
+        "until",
+        "return",
+        "break",
+        "local",
+        "require"
+      ],
+      "notes": "Lua lexical/statement hints."
+    },
+    {
+      "id": "shell",
+      "family": "programming",
+      "extensions": [
+        "sh",
+        "bash",
+        "zsh"
+      ],
+      "lineComments": [
+        "#"
+      ],
+      "stringDelimiters": [
+        "\"",
+        "'"
+      ],
+      "blockOpeners": [
+        "if",
+        "for",
+        "while",
+        "case",
+        "function"
+      ],
+      "keywords": [
+        "then",
+        "else",
+        "elif",
+        "fi",
+        "do",
+        "done",
+        "esac",
+        "in",
+        "export",
+        "local",
+        "return",
+        "break",
+        "continue"
+      ],
+      "notes": "POSIX-like shell hints."
+    },
+    {
+      "id": "config-data",
+      "family": "data",
+      "extensions": [
+        "yaml",
+        "yml",
+        "toml",
+        "ini",
+        "cfg"
+      ],
+      "lineComments": [
+        "#",
+        ";"
+      ],
+      "stringDelimiters": [
+        "\"",
+        "'"
+      ],
+      "keyValueSeparator": "=",
+      "notes": "YAML, TOML and INI-style configuration hints."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+import {describe,expect,it} from "vitest";import fs from "node:fs";
+describe("review role options",()=>{it("offers speaker and term without removing legacy entity",()=>{const source=fs.readFileSync(new URL("./ReviewDecisionDialog.jsx",import.meta.url),"utf8");expect(source).toContain('["SPEAKER","说话人或人物名称"]');expect(source).toContain('["TERM","普通术语、地点或专有名词"]');expect(source).toContain('["ENTITY","兼容：未细分的角色或实体名称"]');});});

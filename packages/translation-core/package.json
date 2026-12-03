@@ -1,0 +1,27 @@
+{
+  "name": "@stwb/translation-core",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "dependencies": {
+    "@stwb/compiler-core": "file:../compiler-core",
+    "@stwb/task-protocol": "file:../task-protocol"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./json-memory": "./dist/json-translation-memory.js"
+  }
+}

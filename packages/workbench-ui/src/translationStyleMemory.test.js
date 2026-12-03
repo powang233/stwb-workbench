@@ -1,0 +1,6 @@
+import {describe,expect,it} from "vitest";
+import {buildApprovedTranslationMemory,buildTranslationStyleContext} from "./coreAdapter.js";
+const units=[{id:"a",source:"こんにちは",role:"DIALOGUE",speaker:"Alice"},{id:"b",source:"保存",role:"UI"},{id:"c",source:"またね",role:"DIALOGUE",speaker:"Alice"}];
+const project={translationStyleGuide:{tone:"自然"},analysis:{packages:{f:{translationUnits:units}}}};
+const translations={f:{a:{text:"你好",status:"approved",translationRevision:2},b:{text:"保存",status:"approved"},c:{text:"再见",status:"draft"}}};
+describe("approved translation style memory",()=>{it("uses approved records only",()=>{const memory=buildApprovedTranslationMemory(project,translations,{role:"DIALOGUE"});expect(memory.items.map(x=>x.unitId)).toEqual(["a","b"]);expect(memory.items.some(x=>x.unitId==="c")).toBe(false)});it("prioritizes same speaker and role",()=>{const memory=buildApprovedTranslationMemory(project,translations,{speaker:"Alice",role:"DIALOGUE"});expect(memory.items[0].unitId).toBe("a")});it("builds bounded few-shot context",()=>{const context=buildTranslationStyleContext(project,translations,units[0],{limit:1});expect(context.projectStyle.tone).toBe("自然");expect(context.approvedExamples).toHaveLength(1)});});

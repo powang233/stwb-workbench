@@ -1,0 +1,7 @@
+import fs from "node:fs";
+const report=JSON.parse(fs.readFileSync(process.argv[2]||"verify-results/screening-score.json","utf8"));
+const thresholds={precision:Number(process.env.STWB_MIN_PRECISION||.98),recall:Number(process.env.STWB_MIN_RECALL||.90),f1:Number(process.env.STWB_MIN_F1||.93),coveredSpanRate:Number(process.env.STWB_MIN_COVERED_SPAN||.90),protectedIntegrityRate:Number(process.env.STWB_MIN_PROTECTED_INTEGRITY||1),ambiguousReviewRate:Number(process.env.STWB_MIN_AMBIGUOUS_REVIEW||1),maxFalsePositives:Number(process.env.STWB_MAX_FALSE_POSITIVES||0)};
+const checks=[["precision","Precision"],["recall","Recall"],["f1","F1"],["coveredSpanRate","Covered span"],["protectedIntegrityRate","Protected integrity"],["ambiguousReviewRate","Ambiguous review"]],failures=[];
+for(const [key,label] of checks)if((report[key]??0)<thresholds[key])failures.push(`${label} ${(report[key]??0).toFixed(4)} < ${thresholds[key]}`);if(report.fp>thresholds.maxFalsePositives)failures.push(`False positives ${report.fp} > ${thresholds.maxFalsePositives}`);
+const result={schema:"stwb.quality-gate.v3",ok:failures.length===0,thresholds,metrics:{precision:report.precision,recall:report.recall,f1:report.f1,coveredSpanRate:report.coveredSpanRate,protectedIntegrityRate:report.protectedIntegrityRate,ambiguousReviewRate:report.ambiguousReviewRate,fp:report.fp,fn:report.fn},failures};
+fs.writeFileSync("verify-results/quality-gate.json",JSON.stringify(result,null,2)+"\n");console.log(JSON.stringify(result,null,2));if(failures.length)process.exit(1);

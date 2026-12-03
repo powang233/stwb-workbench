@@ -1,0 +1,44 @@
+{
+  "name": "stwb-workbench-desktop",
+  "productName": "脚本翻译工作台",
+  "version": "1.4.1-dev.138",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "build": {
+    "appId": "com.stwb.workbench",
+    "productName": "脚本翻译工作台",
+    "asar": false,
+    "directories": {
+      "output": "../release"
+    },
+    "files": [
+      "main.mjs",
+      "runtime/**/*",
+      "ui-dist/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "electronVersion": "45.6.1"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1"
+  },
+  "description": "脚本翻译工作台 - 本地脚本翻译与任务管理工作台",
+  "author": "STWB"
+}

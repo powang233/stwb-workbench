@@ -1,0 +1,18 @@
+{
+  "translationUnitCount": 6,
+  "protectedPlaceholderCount": 437,
+  "unknownSegmentCount": 85,
+  "sourceKeys": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5",
+    "T6"
+  ],
+  "labels": {
+    "PROTECTED": 352,
+    "UNKNOWN": 85,
+    "TEXT": 8
+  }
+}

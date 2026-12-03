@@ -1,0 +1,7 @@
+import {describe,expect,it} from "vitest";
+import fs from "node:fs";
+describe("project context save state",()=>{const source=fs.readFileSync(new URL("./ProjectContext.jsx",import.meta.url),"utf8");it("publishes all save-state fields consumed by App",()=>{expect(source).toContain("isDirty,isSaving,saveError,lastSavedAt,hasActiveTask");});});
+
+describe("cross-tab conflict visibility",()=>{const source=fs.readFileSync(new URL("./ProjectContext.jsx",import.meta.url),"utf8"),app=fs.readFileSync(new URL("./App.jsx",import.meta.url),"utf8");it("publishes a structured external conflict state",()=>{expect(source).toContain("externalChange,setExternalChange");expect(source).toContain("revision:event.revision??null");expect(source).toContain("externalChange,")});it("blocks the save button after another tab writes",()=>{expect(app).toContain("isSaving||Boolean(externalChange)");expect(app).toContain("其他页面已修改，禁止覆盖")})});
+
+describe("external conflict recovery",()=>{const source=fs.readFileSync(new URL("./ProjectContext.jsx",import.meta.url),"utf8"),app=fs.readFileSync(new URL("./App.jsx",import.meta.url),"utf8");it("reloads the latest persisted revision and clears conflict state",()=>{expect(source).toContain("const reloadCurrentWorkspace=async()=>");expect(source).toContain("loadWorkspaceSnapshot(project.projectHash)");expect(source).toContain("setExternalChange(null)");expect(source).toContain("本页未保存修改已放弃")});it("offers an explicit destructive reload action",()=>{expect(app).toContain("放弃本页修改并重新载入");expect(app).toContain("disabled={hasActiveTask}")})});

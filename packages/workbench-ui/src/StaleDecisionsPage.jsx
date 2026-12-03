@@ -1,0 +1,18 @@
+import React,{useState} from "react";
+import {resolveProjectStaleDecision} from "./coreAdapter.js";
+import {useProject} from "./ProjectContext.jsx";
+const card={background:"white",border:"1px solid #e2e8f0",borderRadius:18,padding:18};
+const btn={border:0,borderRadius:9,padding:"8px 11px",fontWeight:700,cursor:"pointer"};
+const input={border:"1px solid #cbd5e1",borderRadius:9,padding:"8px 10px"};
+export default function StaleDecisionsPage(){
+ const {project,setProject}=useProject();const [targets,setTargets]=useState({});const [reasons,setReasons]=useState({});const [error,setError]=useState("");
+ const stale=project?.decisionMigration?.stale||[];const queue=project?.reviewQueue?.items||[];
+ const compatible=record=>queue.filter(item=>item.actions.includes(record.action)).sort((a,b)=>{
+   const old=record.sourceKey,ak=a.sourceKey,bk=b.sourceKey;
+   const score=k=>!old||!k?3:(old.documentId===k.documentId&&old.kind===k.kind?0:old.kind===k.kind?1:old.documentId===k.documentId?2:3);
+   const distance=k=>old?.start!==undefined&&k?.start!==undefined?Math.abs(old.start-k.start):Number.MAX_SAFE_INTEGER;
+   return score(ak)-score(bk)||distance(ak)-distance(bk)||a.id.localeCompare(b.id);
+ });
+ const resolve=(record,action)=>{try{setProject(resolveProjectStaleDecision(project,record,action,targets[`${record.itemId}:${record.decidedAt}`],reasons[`${record.itemId}:${record.decidedAt}`]));setError("")}catch(e){setError(e instanceof Error?e.message:String(e))}};
+ return <div style={{display:"grid",gap:16}}><div><h1 style={{marginBottom:6}}>待复核审核决策</h1><div style={{color:"#64748b"}}>规则变化后无法安全自动迁移的决策，需要丢弃或重新绑定。</div></div>{error&&<div style={{color:"#b91c1c"}}>{error}</div>}<section style={card}><b>待复核 {stale.length} 条</b>{stale.length?stale.map(record=>{const key=`${record.itemId}:${record.decidedAt}`;return <div key={key} style={{padding:"14px 0",borderBottom:"1px solid #e2e8f0"}}><div style={{display:"grid",gridTemplateColumns:"160px 120px 1fr",gap:10}}><code>{record.itemId}</code><b>{record.action}</b><span>{record.reason}</span></div>{record.sourceKey&&<div style={{fontSize:12,color:"#64748b",marginTop:7}}>文件：{record.sourceKey.documentId} · 范围：{record.sourceKey.start??"-"}～{record.sourceKey.end??"-"} · 结构：{record.sourceKey.normalizedShape||"-"}</div>}<div style={{display:"flex",gap:8,marginTop:10,flexWrap:"wrap"}}><input style={{...input,minWidth:220}} placeholder="复核理由（必填）" value={reasons[key]||""} onChange={e=>setReasons(v=>({...v,[key]:e.target.value}))}/><select style={{...input,minWidth:360}} value={targets[key]||""} onChange={e=>setTargets(v=>({...v,[key]:e.target.value}))}><option value="">选择新的审核项</option>{compatible(record).map(item=><option key={item.id} value={item.id}>{item.id} · {item.token} · {item.reason}</option>)}</select><button style={{...btn,background:"#0f172a",color:"white"}} onClick={()=>resolve(record,"REBIND")}>重新绑定</button><button style={{...btn,color:"#b91c1c"}} onClick={()=>resolve(record,"DROP")}>丢弃旧决策</button></div></div>}):<div style={{marginTop:12,color:"#047857"}}>没有待复核决策。</div>}</section><section style={card}><h3 style={{marginTop:0}}>复核处理历史</h3>{(project?.decisionMigration?.audit||[]).length?(project.decisionMigration.audit||[]).slice().reverse().map((entry,i)=><div key={`${entry.resolvedAt}-${i}`} style={{padding:"9px 0",borderBottom:"1px solid #f1f5f9"}}><b>{entry.action==="REBIND"?"重新绑定":"丢弃"}</b> · {entry.record.itemId}{entry.targetItemId?` → ${entry.targetItemId}`:""}<div style={{fontSize:12,color:"#64748b",marginTop:3}}>{entry.reason} · {entry.resolvedAt}</div></div>):<div style={{color:"#94a3b8"}}>暂无处理记录</div>}</section></div>
+}

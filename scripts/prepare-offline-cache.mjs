@@ -1,0 +1,15 @@
+import fs from "node:fs";
+import path from "node:path";
+import {spawnSync} from "node:child_process";
+const args=new Set(process.argv.slice(2));
+const registryArg=process.argv.find(x=>x.startsWith("--registry="));
+const registry=registryArg?.slice("--registry=".length)||process.env.STWB_NPM_REGISTRY||"https://registry.npmjs.org/";
+const cache=path.resolve(process.env.STWB_NPM_CACHE||".npm-cache");
+fs.mkdirSync(cache,{recursive:true});
+const installArgs=["install","--package-lock-only","--ignore-scripts","--no-audit","--no-fund",`--registry=${registry}`,`--cache=${cache}`];
+if(args.has("--full"))installArgs[0]="ci";
+const result=spawnSync("npm",installArgs,{stdio:"inherit",env:{...process.env,npm_config_registry:registry,npm_config_cache:cache}});
+if(result.status!==0)process.exit(result.status??1);
+const manifest={schema:"stwb.npm-offline-cache.v1",preparedAt:new Date().toISOString(),registry,cache,node:process.version,npm:spawnSync("npm",["--version"],{encoding:"utf8"}).stdout.trim(),mode:args.has("--full")?"full":"lock-only"};
+fs.writeFileSync(path.join(cache,"stwb-cache-manifest.json"),JSON.stringify(manifest,null,2)+"\n");
+console.log(JSON.stringify(manifest,null,2));

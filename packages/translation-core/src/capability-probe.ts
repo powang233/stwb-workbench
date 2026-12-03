@@ -1,0 +1,3 @@
+import type{ProviderCapabilities,ProbeResult,TranslationProvider}from"./types.js";
+export interface CapabilityProbeReport{providerId:string;connection:ProbeResult;declared:ProviderCapabilities;models:string[];warnings:string[];}
+export async function probeProviderCapabilities(provider:TranslationProvider,signal?:AbortSignal):Promise<CapabilityProbeReport>{const connection=await provider.probe(signal);const warnings:string[]=[];if(provider.capabilities.streaming)warnings.push("当前工作台尚未消费 streaming 输出，将按非流式请求执行");if(provider.capabilities.maxConcurrency>8)warnings.push("并发能力超过工作台上限，将限制为 8");return{providerId:provider.id,connection,declared:provider.capabilities,models:connection.models??[],warnings};}

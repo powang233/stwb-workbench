@@ -1,0 +1,6 @@
+import {describe,expect,it} from "vitest";import {explainEntityCandidate,explainEntityExclusion} from "./entityCandidateExplanation.js";
+describe("entity candidate explanations",()=>{
+ it("explains classified candidates and supporting structure evidence",()=>{const explanation=explainEntityCandidate({id:"person-a",source:"杏",kind:"PERSON",count:2,documentCount:1,status:"SUSPECTED",origin:"CLASSIFIED_ENTITY"},{structuralCandidates:[{value:"杏",clusterId:"structure:x",evidenceCount:1,role:"SPEAKER"}],cooccurrenceEdges:[{text:"杏",pairCommandFamily:"#voice",weight:.5}]});expect(explanation.reasons).toEqual(expect.arrayContaining([expect.stringContaining("人物实体"),expect.stringContaining("structure:x"),expect.stringContaining("#voice")]));expect(explanation.warnings).toContain("仍是待确认候选，不会自动写入正式术语库");});
+ it("explains discovered terms separately",()=>{const explanation=explainEntityCandidate({id:"term-x",source:"学校",kind:"TERM",count:3,documentCount:2,status:"SUSPECTED",origin:"WRAPPED_TERM_DISCOVERY"});expect(explanation.reasons).toEqual(expect.arrayContaining([expect.stringContaining("术语包裹符"),"在项目中出现 3 次","跨 2 个文档出现"]));});
+ it("explains resource and ignored exclusions",()=>{expect(explainEntityExclusion("image/fsu/se103").reasons).toContain("路径或资源形态被排除为术语候选");expect(explainEntityExclusion("杏",{ignored:true}).reasons).toContain("该候选已被人工标记为误判或忽略");});
+});

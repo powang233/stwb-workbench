@@ -1,0 +1,3 @@
+<message speaker="Alice">Hello {playerName}, HP: %d / %d.</message>
+<button id="continue">Continue</button>
+#voice alice_001

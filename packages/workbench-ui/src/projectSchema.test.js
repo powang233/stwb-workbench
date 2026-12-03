@@ -1,0 +1,4 @@
+import {describe,expect,it} from "vitest";
+import {CURRENT_PROJECT_SCHEMA_VERSION,assertCurrentProjectState,createCurrentProjectState} from "./projectSchema.js";
+const base={projectHash:"p",documents:[],analysis:{},decisionLog:{},reviewQueue:{},snapshots:{},entityCandidates:{},commandIntentHistory:{},commandSlotHistory:{}};
+describe("single current project schema",()=>{it("initializes the complete runtime state",()=>{const project=createCurrentProjectState(base);expect(project.schemaVersion).toBe(CURRENT_PROJECT_SCHEMA_VERSION);expect(project.reviewLearning).toEqual([]);expect(()=>assertCurrentProjectState(project)).not.toThrow();});it("rejects incomplete state instead of filling defaults",()=>{expect(()=>assertCurrentProjectState({...base,schemaVersion:CURRENT_PROJECT_SCHEMA_VERSION})).toThrow("缺少数组字段");});});

@@ -1,0 +1,20 @@
+{
+  "name": "@stwb/task-protocol",
+  "version": "1.0.1-dev.1",
+  "private": true,
+  "type": "module",
+  "description": "Browser-safe task protocol for STWB compiler and Harness backends",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "sideEffects": false
+}

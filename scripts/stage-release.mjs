@@ -1,0 +1,11 @@
+import fs from "node:fs";
+import path from "node:path";
+import {execFileSync} from "node:child_process";
+const root=JSON.parse(fs.readFileSync("package.json","utf8"));
+const required=["release-manifest.json","packages/workbench-ui/dist/index.html","packages/screening-core/dist/index.js","packages/translation-core/dist/index.js"];
+for(const file of required)if(!fs.existsSync(file))throw new Error(`Release staging failed: missing ${file}`);
+fs.rmSync("release",{recursive:true,force:true});fs.mkdirSync("release",{recursive:true});
+const output=path.resolve("release",`stwb-workbench-${root.version}.tgz`);
+execFileSync("tar",["-czf",output,"release-manifest.json","package.json","package-lock.json","packages/workbench-ui/dist","packages/screening-core/dist","packages/translation-core/dist"],{stdio:"inherit"});
+const size=fs.statSync(output).size;if(size<1024)throw new Error(`Release artifact is unexpectedly small: ${size}`);
+console.log(`RELEASE_ARTIFACT_OK ${output} bytes=${size}`);

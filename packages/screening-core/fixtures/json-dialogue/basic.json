@@ -1,0 +1,6 @@
+{
+  "speaker": "Alice",
+  "text": "Meet me on the rooftop tomorrow.",
+  "voice": "alice_001.ogg",
+  "flags": ["main", "chapter1"]
+}

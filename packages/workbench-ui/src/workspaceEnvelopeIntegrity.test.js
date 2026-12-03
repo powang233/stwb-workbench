@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import fs from "node:fs";
+describe("workspace envelope integrity",()=>{const source=fs.readFileSync(new URL("./workspaceStore.js",import.meta.url),"utf8");it("derives identity from snapshot.project",()=>{expect(source).toContain("validateProjectState(parsed.project)");expect(source).toContain("snapshotProject.projectHash!==record.projectHash");expect(source).not.toContain("parsed.projectHash!==record.projectHash");});it("rejects save arguments that disagree with the serialized envelope",()=>{expect(source).toContain("snapshotProject.projectHash!==currentProject.projectHash");});});

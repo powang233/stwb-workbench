@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const source=fs.readFileSync('packages/screening-core/src/learning-automation.ts','utf8');
+const tests=[];const check=(ok,message)=>tests.push({ok,message});
+check(source.includes('positive>=12&&confidence>=.99'),'自动候选至少 12 个加权正例且置信度 99%');
+check(source.includes('documentDiversity!==undefined&&documentDiversity>=3'),'自动候选必须来自至少 3 个文档');
+check(source.includes('projectDiversity!==undefined&&projectDiversity>=2'),'自动候选必须来自至少 2 个项目');
+check(source.includes('conflicts>0||negative>0||negativeGroups>0||mixedGroups>0'),'任意反例或冲突强制退回观察');
+check(source.includes('positive>=6&&confidence>=.95'),'快速确认至少 6 个正例且置信度 95%');
+check(source.includes('positive>=3&&confidence>=.8'),'建议阶段至少 3 个正例且置信度 80%');
+check(source.includes('requiresHumanConfirmation:false'),'仅自动候选允许免逐条确认');
+check(source.includes('sampleRate:affected>=500?.05:.02'),'自动应用保留 2% 抽样，大批量提升到 5%');
+const adapter=fs.readFileSync('packages/workbench-ui/src/coreAdapter.js','utf8');
+check(adapter.includes('structuralRescanApplySnapshots'),'结构自动应用前保存快照');
+check(adapter.includes('rollbackVerifiedStructuralRescan'),'结构应用具备回滚入口');
+check(adapter.includes('structuralRescanRollbackAudit'),'结构回滚保留审计记录');
+const failed=tests.filter(x=>!x.ok);const report={schema:'stwb.learning-policy-verification.v1',ok:failed.length===0,passed:tests.length-failed.length,failed:failed.length,tests};fs.mkdirSync('verify-results',{recursive:true});fs.writeFileSync('verify-results/learning-policy.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(failed.length)process.exit(1);

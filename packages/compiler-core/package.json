@@ -1,0 +1,21 @@
+{
+  "name": "@stwb/compiler-core",
+  "version": "0.42.0",
+  "private": true,
+  "type": "module",
+  "description": "Compiler-first script parser and pure-language translation IR for STWB",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "sideEffects": false
+}

@@ -1,0 +1,14 @@
+[
+  {"id":"named-text","source":"custom text=\"欢迎回来\"","mustTranslate":["欢迎回来"],"mustProtect":[]},
+  {"id":"mixed-resource-text","source":"custom icon=\"button.png\" caption=\"开始游戏\"","mustTranslate":["开始游戏"],"mustProtect":["button.png"]},
+  {"id":"voice-dialogue","source":"message speaker=\"alice\" voice=\"voice_001.ogg\" text=\"今天终于结束了。\"","mustTranslate":["今天终于结束了。"],"mustProtect":["voice_001.ogg"]},
+  {"id":"unknown-command","source":"adv actor \"再见。\"","mustTranslate":["再见。"],"mustProtect":[]},
+  {"id":"flow-target","source":"jump \"memory_end\"","mustTranslate":[],"mustProtect":["memory_end"]},
+  {"id":"resource-command","source":"load_image \"images/bg_room.webp\"","mustTranslate":[],"mustProtect":["images/bg_room.webp"]},
+  {"id":"escaped-dialogue","source":"message text=\"他说：\\\"你好。\\\"\"","mustTranslate":["他说：\\\"你好。\\\""],"mustProtect":[]},
+  {"id":"placeholder-dialogue","source":"message text=\"欢迎，[player]。\"","mustTranslate":["欢迎，[player]。"],"mustProtect":[],"requiredTokens":["[player]"]},
+  {"id":"url-resource","source":"open_url url=\"https://example.com/help\"","mustTranslate":[],"mustProtect":["https://example.com/help"]},
+  {"id":"english-ui","source":"button caption=\"Start Game\" action=\"start_game\"","mustTranslate":["Start Game"],"mustProtect":["start_game"]},
+  {"id":"comment-quote","source":"# message text=\"不能提取\"","mustTranslate":[],"mustProtect":["不能提取"]},
+  {"id":"mixed-newline","source":"message text=\"第一行\"\r\nmessage text=\"第二行\"\n","mustTranslate":["第一行","第二行"],"mustProtect":[]}
+]

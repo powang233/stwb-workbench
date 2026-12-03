@@ -1,0 +1,13 @@
+import type {StructuralRoleCandidate} from "./structural-candidates.js";
+export type StructuralCandidateReviewDecision="MATCH"|"REJECT"|"NEW_PATTERN";
+export interface StructuralCandidateReview {
+  id:string;candidateId:string;clusterId:string;observationId:string;itemValue:string;role:string;decision:StructuralCandidateReviewDecision;reason:string;projectHash:string;documentId:string;reviewerId:string;createdAt:string;
+}
+export interface StructuralCandidateReviewLedger {version:1;entries:StructuralCandidateReview[];}
+export interface StructuralCandidateReviewSummary {reviewed:number;matched:number;rejected:number;newPattern:number;precision:number|null;}
+export function createStructuralCandidateReviewLedger():StructuralCandidateReviewLedger{return {version:1,entries:[]};}
+export function recordStructuralCandidateReview(ledger:StructuralCandidateReviewLedger|undefined,candidate:StructuralRoleCandidate,decision:StructuralCandidateReviewDecision,context:{projectHash:string;reviewerId:string;reason?:string;createdAt?:string}):StructuralCandidateReviewLedger{
+ if(!["MATCH","REJECT","NEW_PATTERN"].includes(decision))throw new Error("无效的结构候选审核决定");const current=ledger||createStructuralCandidateReviewLedger();const evidence:StructuralCandidateReview={id:`struct-candidate-review:${candidate.id}`,candidateId:candidate.id,clusterId:candidate.clusterId,observationId:candidate.observationId,itemValue:candidate.value,role:candidate.role,decision,reason:String(context.reason||"").trim()||"结构候选人工审核",projectHash:context.projectHash,documentId:candidate.documentId,reviewerId:context.reviewerId,createdAt:context.createdAt||new Date().toISOString()};return {version:1,entries:[...current.entries.filter(item=>item.candidateId!==candidate.id),evidence].sort((a,b)=>a.createdAt.localeCompare(b.createdAt)||a.id.localeCompare(b.id))};
+}
+export function structuralCandidateReviewSummary(ledger:StructuralCandidateReviewLedger|undefined,clusterId?:string):StructuralCandidateReviewSummary{const entries=(ledger?.entries||[]).filter(item=>!clusterId||item.clusterId===clusterId),matched=entries.filter(item=>item.decision==="MATCH").length,rejected=entries.filter(item=>item.decision==="REJECT").length,newPattern=entries.filter(item=>item.decision==="NEW_PATTERN").length,reviewed=matched+rejected;return {reviewed,matched,rejected,newPattern,precision:reviewed?matched/reviewed:null};}
+export function unresolvedStructuralCandidates(candidates:readonly StructuralRoleCandidate[],ledger:StructuralCandidateReviewLedger|undefined):StructuralRoleCandidate[]{const reviewed=new Set((ledger?.entries||[]).map(item=>item.candidateId));return candidates.filter(item=>!reviewed.has(item.id));}

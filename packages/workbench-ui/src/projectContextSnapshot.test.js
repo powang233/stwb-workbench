@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import fs from "node:fs";
+describe("project context snapshot envelope",()=>{const source=fs.readFileSync(new URL("./ProjectContext.jsx",import.meta.url),"utf8");it("uses one snapshot application path for startup and switching",()=>{expect(source).toContain("const applySnapshot=snapshot=>");expect(source).toContain("setProject(snapshot.project)");expect(source).toContain("const workspace=snapshot.workspace||{}");expect(source.match(/applySnapshot\(snapshot\)/g)?.length).toBeGreaterThanOrEqual(2);});it("does not read obsolete root fields",()=>{for(const text of ["restored.translationsByFile","if(record.project)","restoreProjectState(fallback)","if(legacy)"])expect(source).not.toContain(text);});});

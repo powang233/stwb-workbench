@@ -1,0 +1,15 @@
+import {mixedLanguageProfile,mixedLanguageSpanKey,validateMixedLanguageTranslationWithOverrides,applyMixedLanguageOverrides} from './src/mixedLanguage.js';
+const unit={id:"u",source:"彼は“Stay hungry”と言った。"};
+const profile=mixedLanguageProfile(unit.source,"ja","review-foreign-quotes");
+console.log("profile.foreignQuotes", JSON.stringify(profile.foreignQuotes));
+const span=profile.foreignQuotes[0];
+console.log("span", JSON.stringify(span));
+const key=mixedLanguageSpanKey("u",span);
+console.log("key", JSON.stringify(key));
+const applied=applyMixedLanguageOverrides(profile,"u",{[key]:{decision:"TRANSLATE"}});
+console.log("applied.foreignQuotes", JSON.stringify(applied.foreignQuotes));
+const r=validateMixedLanguageTranslationWithOverrides(unit.source,"他说了“保持饥饿”。","ja","review-foreign-quotes","u",{[key]:{decision:"TRANSLATE"}});
+console.log("r.ok", r.ok);
+console.log("r.requiresReview", r.requiresReview);
+console.log("r.violations", JSON.stringify(r.violations));
+console.log("r.profile.foreignQuotes", JSON.stringify(r.profile.foreignQuotes));

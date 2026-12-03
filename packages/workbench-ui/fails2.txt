@@ -1,0 +1,203 @@
+FILE=exportFinalization.behavior.test.js
+  TEST=export finalization marks approved records exported and writes receipt
+  Error: 导出产物元数据无效: a.ks
+
+FILE=exportRoundTripValidation.test.js
+  TEST=export structural round-trip rejects changed protected markup
+  AssertionError: expected true to be false // Object.is equality
+
+FILE=grammarAutoReconcile.test.js
+  TEST=automatic grammar validation reconciliation runs reconciliation at the central project mutation boundary
+  AssertionError: expected 'import React,{createContext,useContex…' to contain 'grammarShadowReviews.length'
+
+FILE=grammarAutoReconcile.test.js
+  TEST=automatic grammar validation reconciliation does not run expensive grammar reconciliation before reviews exist
+  AssertionError: expected 'import React,{createContext,useContex…' to contain 'Array.isArray(validated.grammarShadow…'
+
+FILE=grammarCandidateFreeze.test.js
+  TEST=grammar candidate freeze renders freeze controls
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '验证已冻结'
+
+FILE=grammarCanonicalEdgeCases.behavior.test.js
+  TEST=canonical JSON edge cases tags digest algorithm inputs
+  AssertionError: expected '954bfe14481c64d8188929c704ba98109e8b8…' to match /^[0-9a-f]{8}$/
+
+FILE=grammarDriftInvalidation.test.js
+  TEST=grammar validation drift exposes stale validation action
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '冻结失效验证并重新采样'
+
+FILE=grammarEvidenceWeighting.test.js
+  TEST=grammar evidence weighting and drift weights recovery review below direct manual review
+  AssertionError: expected 'import {buildCommandSlotFingerprint} …' to contain 'manualEvidence>=1'
+
+FILE=grammarPostApplyCandidateReview.test.js
+  TEST=post apply candidate monitoring shows source text and offsets
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'sample.text'
+
+FILE=grammarPostApplyMonitoring.test.js
+  TEST=grammar post apply monitoring exposes monitoring actions
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '正式补漏上线后监控'
+
+FILE=grammarPromotionUi.test.js
+  TEST=grammar promotion visibility exposes gate status and blocking reasons
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '语法晋级安全门'
+
+FILE=grammarRecoveryApplyRollbackConcurrency.behavior.test.js
+  TEST=apply and rollback compare-and-swap passes a ledger token from the learning center apply action
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'grammarRecovery.ledgerToken'
+
+FILE=grammarRecoveryIntegration.test.js
+  TEST=grammar recovery integration keeps recovery in shadow mode in the UI
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '通用指令语法与漏筛恢复'
+
+FILE=grammarRecoveryPlanSafety.test.js
+  TEST=grammar recovery plan safety persists review and rollback ledgers through migration
+  AssertionError: expected 'import {verifyWorkspaceRecord,workspa…' to contain 'grammarRecoveryReviews'
+
+FILE=grammarRecoveryTransactionReceipt.behavior.test.js
+  TEST=grammar recovery transaction receipts detects a broken changing-token chain
+  AssertionError: expected '恢复事务回执摘要错误：new 恢复事务回执摘要错误：old 恢复事务回执令…' to contain '回执链断裂'
+
+FILE=grammarSampleSize.behavior.test.js
+  TEST=grammar validation sample size caps operational validation at thirty reviews
+  AssertionError: expected 28 to be 30 // Object.is equality
+
+FILE=grammarShadowActions.test.js
+  TEST=grammar shadow actions exposes review buttons
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '匹配正确'
+
+FILE=grammarShadowReview.test.js
+  TEST=grammar shadow review gate persists review ledger in schema 8
+  AssertionError: expected 'export const CURRENT_PROJECT_SCHEMA_V…' to contain 'CURRENT_PROJECT_SCHEMA_VERSION=8'
+
+FILE=grammarShadowUi.test.js
+  TEST=grammar shadow run shows shadow coverage
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '影子运行'
+
+FILE=grammarVariantCoverageGate.test.js
+  TEST=variant shadow coverage gate requires reviewed samples across documents
+  AssertionError: expected 'import {mixedLanguageProfile,mixedLan…' to contain 'precision>=.95&&coveragePassed'
+
+FILE=grammarVariantCoverageGate.test.js
+  TEST=variant shadow coverage gate shows document coverage and uncovered variants
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'minimumDocuments'
+
+FILE=learningCenterNullProject.test.js
+  TEST=Learning Center without an open project returns empty suggestions and zero metrics instead of reading reviewQueue from null
+  AssertionError: expected { manualDecisions: +0, …(11) } to match object { automatedCandidates: +0, …(2) }
+
+FILE=learningCenterNullProject.test.js
+  TEST=Learning Center without an open project renders an explicit empty project state
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '当前没有打开的项目'
+
+FILE=learningEvidenceVisibility.test.js
+  TEST=learning evidence visibility Learning Center includes review events in its content gate
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'evidence.totals.reviewEvents||evidenc…'
+
+FILE=learningMetrics.test.js
+  TEST=learning effectiveness metrics calculates review reduction and sample quality
+  AssertionError: expected { manualDecisions: +0, …(11) } to match object { automatedCandidates: 120, …(6) }
+
+FILE=learningModeUi.test.js
+  TEST=basic and advanced learning UI keeps advanced evidence controls behind the advanced mode gate
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'mode="advanced"'
+
+FILE=learningModeUi.test.js
+  TEST=basic and advanced learning UI uses basic mode on the personal issue page
+  AssertionError: expected 'import {createStoreZip} from "./zipSt…' to contain '<LearningCenter mode="basic"/>'
+
+FILE=learningNavigation.test.js
+  TEST=learning navigation renders the dedicated route and does not embed it above review
+  AssertionError: expected 'import React,{useRef,useState}from"re…' to contain '<LearningCenter mode={mode==="专业"?"ad…'
+
+FILE=learningReceipt.test.js
+  TEST=learning receipt transaction shows receipts
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain '最近学习回执'
+
+FILE=learningReceiptSchema.test.js
+  TEST=learning receipt schema requires receipts in schema 7
+  AssertionError: expected 27 to be 7 // Object.is equality
+
+FILE=legacyLearningRemoval.test.js
+  TEST=legacy learning removal removes the original active-learning implementation files
+  AssertionError: expected true to be false // Object.is equality
+
+FILE=mixedLanguageOverride.behavior.test.js
+  TEST=mixed language overrides translate override allows changed quote
+  AssertionError: expected false to be true // Object.is equality
+
+FILE=projectCoreMetrics.test.js
+  TEST=project core metrics separates parser unknowns from generated review candidates
+  AssertionError: expected 'import React,{useEffect,useRef,useSta…' to contain '["解析未知",a.totals.unknown]'
+
+FILE=projectLanguageRecommendation.behavior.test.js
+  TEST=project language recommendation recommends dominant language
+  AssertionError: expected 'auto' to be 'ja' // Object.is equality
+
+FILE=structuralBatchConfirmUi.test.js
+  TEST=structural batch confirmation UI requires preview and explicit confirmation and states the safety boundary
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewStructuralRoleBatchConfirm'
+
+FILE=structuralCandidateReviewUi.test.js
+  TEST=structural candidate review UI offers three explicit decisions while preserving advisory safety text
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'reviewStructuralRoleCandidate'
+
+FILE=structuralExportSafety.test.js
+  TEST=structural preclassification export safety blocks failed isolated operations until disposition
+  AssertionError: expected '结构学习状态损坏 f: FAILED_ISOLATED操作没有完整隔离全部…' to contain '必须先确认处置'
+
+FILE=structuralExportSafety.test.js
+  TEST=structural preclassification export safety does not block finalized or rolled-back operations
+  AssertionError: expected false to be true // Object.is equality
+
+FILE=structuralFinalizeRollbackUi.test.js
+  TEST=structural finalization rollback UI requires preview and explicit confirmation
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewStructuralPreclassificationRol…'
+
+FILE=structuralIntegrityUi.test.js
+  TEST=structural integrity UI shows lifecycle corruption and export quarantine
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'getStructuralOperationIntegrity'
+
+FILE=structuralIsolationDispositionUi.test.js
+  TEST=failed isolation disposition UI requires preview and explicit discard confirmation
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewStructuralIsolationResolution'
+
+FILE=structuralPersistence.test.js
+  TEST=structural learning persistence round trips every structural learning field
+  AssertionError: expected [] to deeply equal [ { id: 'l' } ]
+
+FILE=structuralPreclassificationFinalizeUi.test.js
+  TEST=preclassification finalization UI requires passed sampling, preview and explicit final confirmation
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewStructuralPreclassificationFin…'
+
+FILE=structuralPreclassificationReviewUi.test.js
+  TEST=preclassification sample review UI offers pass or reject-and-isolate without applying formal results
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'reviewStructuralPreclassificationSamp…'
+
+FILE=structuralPreclassificationUi.test.js
+  TEST=supervised structural preclassification UI stages only after preview and explicit confirmation
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewStructuralRolePreclassification'
+
+FILE=structuralRescanApplyUi.test.js
+  TEST=structural rescan apply UI applies only low risk after confirmation
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewApplicableStructuralRescan'
+
+FILE=structuralRescanPreviewUi.test.js
+  TEST=structural rescan preview UI shows read-only effects and safety boundary
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'previewVerifiedStructuralRescan'
+
+FILE=structuralSuggestionUi.test.js
+  TEST=structural suggestions remain advisory renders structural candidates in Learning Center with explicit safety language
+  AssertionError: expected 'import React from "react";\nimport {u…' to contain 'getStructuralRoleCandidates'
+
+FILE=translationRecordReconciliation.test.js
+  TEST=translation record reconciliation marks text changes stale without losing the translation
+  AssertionError: expected { text: '译文', …(12) } to match object { text: '译文', …(2) }
+
+FILE=translationStaleExport.test.js
+  TEST=stale translation export gates blocks readiness for stale text
+  AssertionError: expected true to be false // Object.is equality
+
+FILE=workspaceEnvelopeIntegrity.test.js
+  TEST=workspace envelope integrity rejects save arguments that disagree with the serialized envelope
+  AssertionError: expected 'import {CURRENT_WORKSPACE_BACKUP_VERS…' to contain 'snapshotProject.projectHash!==current…'

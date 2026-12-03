@@ -1,0 +1,10 @@
+import {readFile,writeFile,mkdir} from "node:fs/promises";
+import {detectMetadata} from "../io/document.js";
+import {screenDocument} from "../pipeline.js";
+interface GoldRow{id:string;project:string;documentId:string;line:string;expected:string;text:string;start:number;end:number;}
+const rows=(await readFile(process.argv[2]||"benchmarks/gold-corpus/samples.jsonl","utf8")).trim().split(/\r?\n/u).filter(Boolean).map((line:string)=>JSON.parse(line) as GoldRow);
+const groups=new Map<string,GoldRow[]>();for(const row of rows){const key=`${row.project}:${row.documentId}`,list=groups.get(key)||[];list.push(row);groups.set(key,list);}
+const details=[];let tp=0,fp=0,fn=0,tn=0;
+for(const [key,list] of groups){const source=list.map(item=>item.line).join("\n"),pkg=screenDocument({text:source,metadata:detectMetadata(source),sourceName:key},{namespaceSeed:`PROJECT:${key}`,minAutoConfidence:.68,protectUnknown:true,verifyInvariants:true,outputMode:"translation"});let offset=0;
+ for(const row of list){const start=offset+row.start,end=offset+row.end,ranges=pkg.translationUnits.filter(unit=>Math.max(unit.start,start)<Math.min(unit.end,end)),expected=row.expected==="TEXT",actual=ranges.length>0;if(expected&&actual)tp++;else if(!expected&&actual)fp++;else if(expected&&!actual)fn++;else tn++;details.push({id:row.id,projectDocument:key,expected:row.expected,predicted:actual?"TEXT":"NON_TEXT",correct:expected===actual,ranges:ranges.map(unit=>({start:unit.start-offset,end:unit.end-offset,source:unit.source}))});offset+=row.line.length+1;}}
+const precision=tp+fp?tp/(tp+fp):0,recall=tp+fn?tp/(tp+fn):0,f1=precision+recall?2*precision*recall/(precision+recall):0,report={schema:"stwb.project-gold.v1",samples:rows.length,projectDocuments:groups.size,tp,fp,fn,tn,precision,recall,f1,ok:fp===0&&fn===0,details};await mkdir("verify-results",{recursive:true});await writeFile("verify-results/project-gold.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report,null,2));if(!report.ok)process.exit(1);

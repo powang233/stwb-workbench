@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import {verifyWorkspaceRecord,workspaceRecordChecksum} from "./workspaceIntegrity.js";
+describe("workspace backup integrity",()=>{it("is stable across object key order",()=>{const a={projectHash:"p",raw:"x",name:"n"};const b={raw:"x",name:"n",projectHash:"p"};expect(workspaceRecordChecksum(a)).toBe(workspaceRecordChecksum(b));});it("rejects changed raw snapshot bytes",()=>{const record={projectHash:"p",raw:"x"},checksum=workspaceRecordChecksum(record);expect(verifyWorkspaceRecord(record,checksum)).toBe(true);expect(verifyWorkspaceRecord({...record,raw:"changed"},checksum)).toBe(false);});});

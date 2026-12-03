@@ -1,0 +1,3 @@
+import {describe,expect,it} from "vitest";
+import fs from "node:fs";
+describe("workspace single source of truth",()=>{const store=fs.readFileSync(new URL("./workspaceStore.js",import.meta.url),"utf8"),schema=fs.readFileSync(new URL("./workspaceSchema.js",import.meta.url),"utf8");it("persists project state only inside raw snapshot",()=>{expect(store).not.toContain("project:validateProjectState(record.project)");expect(store).not.toContain("prepareProjectForBackup");expect(store).toContain("const project=parsed?.project||{}");});it("rejects backups carrying a second project copy",()=>{expect(schema).toContain('if("project" in payload.record)');});});

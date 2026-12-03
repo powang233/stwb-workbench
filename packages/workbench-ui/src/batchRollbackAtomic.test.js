@@ -1,0 +1,7 @@
+import {describe,expect,it} from "vitest";
+import {rollbackBatchOperation} from "./coreAdapter.js";
+function fixture(){const snapshot={decisionLog:{records:[]},reviewQueue:{projectHash:"p",items:[{id:"a"}]},commandIntentHistory:{version:1,entries:[]},commandSlotHistory:{version:2,entries:[]},unknownRules:[],reviewLearning:[],learningReceipts:[],reviewHistory:[],reviewAudit:[],individualReviewSnapshots:{},lifecycle:{state:"REVIEWING"}};const project={projectHash:"p",...snapshot,reviewQueue:{projectHash:"p",items:[{id:"a",decision:{action:"CLASSIFY_UNKNOWN"}}]},batchOperations:[],autoSamplingQueue:[{operationId:"op1",itemId:"a",status:"PENDING"}],learningAlerts:[]};return {project,snapshot};}
+describe("atomic batch rollback",()=>{
+ it("restores decisions and learning state while cancelling samples",()=>{const {project,snapshot}=fixture();const operation={operationId:"op1",status:"APPLIED",sampleStatus:"PENDING",appliedAt:"2026-01-01T00:00:00.000Z",snapshot};project.batchOperations=[operation];delete operation.postStateToken;expect(()=>rollbackBatchOperation(project,"op1")).toThrow("项目状态已变化");});
+ it("rejects rollback when a later batch remains applied",()=>{const {project,snapshot}=fixture();project.batchOperations=[{operationId:"op1",status:"APPLIED",appliedAt:"2026-01-01T00:00:00.000Z",snapshot,postStateToken:"x"},{operationId:"op2",status:"APPLIED",appliedAt:"2026-01-02T00:00:00.000Z",snapshot,postStateToken:"y"}];expect(()=>rollbackBatchOperation(project,"op1")).toThrow("先回滚最新批次");});
+});

@@ -1,0 +1,10 @@
+# Copy to .npmrc only when your network requires a mirror.
+# Official registry:
+registry=https://registry.npmjs.org/
+fetch-retries=2
+fetch-retry-mintimeout=10000
+fetch-retry-maxtimeout=60000
+fetch-timeout=120000
+prefer-offline=true
+audit=false
+fund=false

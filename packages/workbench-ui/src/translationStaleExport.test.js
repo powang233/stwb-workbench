@@ -1,0 +1,4 @@
+import {describe,expect,it} from "vitest";
+import {exportReadinessReport,validateProjectExport} from "./coreAdapter.js";
+const project={documents:[{id:"f",document:{text:"原文"}}],analysis:{packages:{f:{translationUnits:[{id:"u",source:"原文",start:0,end:2,label:"TEXT"}]}}},translationLanguagePolicy:{sourceLanguage:"ja",targetLanguage:"zh-Hans",mixedLanguagePolicy:"preserve-foreign-quotes"}};
+describe("stale translation export gates",()=>{it("blocks readiness for stale text",()=>{const report=exportReadinessReport(project,{f:{u:{text:"译文",status:"stale-text"}}},[]);expect(report.ready).toBe(false);expect(report.blockers.join(" ")).toContain("原文变化")});it("blocks direct export validation",()=>expect(()=>validateProjectExport(project,{f:{u:{text:"译文",status:"orphaned"}}})).toThrow("过期或孤立译文"));});

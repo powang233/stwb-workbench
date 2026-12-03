@@ -1,0 +1,4 @@
+import {parseCommandLine,type ParsedCommandLine} from "./generic-command.js";
+export interface CommandLineRecord{start:number;end:number;raw:string;parsed?:ParsedCommandLine;}
+export interface CommandLineIndex{records:CommandLineRecord[];byStart:Map<number,CommandLineRecord>;parsedLines:number;}
+export function buildCommandLineIndex(text:string):CommandLineIndex{const records:CommandLineRecord[]=[];let start=0;for(const match of text.matchAll(/\r\n|\r|\n/gu)){const end=match.index!,raw=text.slice(start,end),parsed=parseCommandLine(raw,start);records.push({start,end,raw,...(parsed?{parsed}:{})});start=end+match[0].length;}if(start<=text.length){const raw=text.slice(start),parsed=parseCommandLine(raw,start);records.push({start,end:text.length,raw,...(parsed?{parsed}:{})});}return {records,byStart:new Map(records.map(record=>[record.start,record])),parsedLines:records.filter(record=>record.parsed).length};}

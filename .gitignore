@@ -1,0 +1,67 @@
+# 依赖
+node_modules/
+
+# 构建产物与打包输出
+release/
+release-output/
+electron/runtime/
+electron/ui-dist/
+packages/*/dist/
+packages/*/build/
+*.tsbuildinfo
+
+# 打包临时文件
+PACKAGE-MANIFEST-*.json
+*.blockmap
+builder-debug.yml
+builder-effective-config.yaml
+
+# 校验 / 测试 / 覆盖率产物
+verify-results/
+release-baselines/
+VERIFY-SOURCE-*.json
+coverage/
+
+# 用户数据 / 本地运行状态
+.stwb/
+.npm-cache/
+script/
+data/
+
+# 测试 / 构建输出
+testout*.txt
+*_testout*.txt
+test-results.json
+
+# npm workspaces：仅根目录保留 package-lock.json
+packages/*/package-lock.json
+
+# 临时 / 调试文件
+*.tmp
+*.log
+vitest-out.txt
+*_out.txt
+.tmp-*.mjs
+debug-screen.mjs
+probe*.mjs
+repro-*.mjs
+_right_section.txt
+release-manifest.json
+
+# IDE / 编辑器 / 操作系统
+.trae/
+.vscode/
+.idea/
+*.local
+.DS_Store
+Thumbs.db
+
+# 内部开发过程记录（审计/修改/缺陷/合并状态/导出清单）
+MODIFICATION-RECORD-*.md
+BASELINE-AUDIT-*.md
+DEFECTS-*.md
+MERGE-STATUS.md
+EXPORT-MANIFEST.md
+SOURCE-PACKAGE.md
+MODIFICATION-SUMMARY-*.md
+PAGE-INTEGRATION-STATUS.md

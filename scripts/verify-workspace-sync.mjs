@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const context=fs.readFileSync('packages/workbench-ui/src/ProjectContext.jsx','utf8'),app=fs.readFileSync('packages/workbench-ui/src/App.jsx','utf8'),store=fs.readFileSync('packages/workbench-ui/src/workspaceStore.js','utf8');
+const tests=[];const check=(ok,message)=>tests.push({ok,message});
+check(store.includes('new BroadcastChannel(CHANNEL_NAME)'),'使用 BroadcastChannel 接收跨标签页事件');
+check(store.includes('publishWorkspaceEvent({type:"saved"'),'保存后发布项目修订事件');
+check(context.includes('setExternalChange({type:event.type||"updated"'),'当前项目收到外部修改时进入冲突状态');
+check(context.includes('revision:event.revision??null'),'外部冲突保留远端 revision');
+check(app.includes('isSaving||Boolean(externalChange)'),'外部冲突时禁用保存按钮');
+check(app.includes('其他页面已修改，禁止覆盖'),'页头明确显示覆盖风险');
+check(context.includes('setExternalChange(null);setNotice(hasNewEdits?'),'本页成功保存后清除冲突标记');
+check(context.includes('const reloadCurrentWorkspace=async()=>'),'提供显式重新载入当前项目动作');
+check(context.includes('loadWorkspaceSnapshot(project.projectHash)'),'重新载入使用当前项目最新持久化快照');
+check(app.includes('放弃本页修改并重新载入'),'冲突页头提供明确恢复入口');
+check(app.includes('disabled={hasActiveTask}'),'活动翻译任务期间禁止破坏性重新载入');
+const failed=tests.filter(x=>!x.ok),report={schema:'stwb.workspace-sync-verification.v1',ok:failed.length===0,passed:tests.length-failed.length,failed:failed.length,tests};fs.mkdirSync('verify-results',{recursive:true});fs.writeFileSync('verify-results/workspace-sync.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));if(failed.length)process.exit(1);

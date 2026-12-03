@@ -1,0 +1,29 @@
+{
+  "name": "@stwb/task-server",
+  "version": "0.46.0",
+  "private": true,
+  "type": "module",
+  "description": "Node HTTP and SSE adapter for STWB compiler tasks",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@stwb/task-protocol": "file:../task-protocol",
+    "@stwb/translation-core": "file:../translation-core"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  },
+  "sideEffects": false,
+  "bin": {
+    "stwb-task-server": "./dist/cli.js"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@stwb/workbench-ui",
+  "private": true,
+  "version": "1.4.1-dev.138",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run src"
+  },
+  "dependencies": {
+    "@stwb/screening-core": "file:../screening-core",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "@stwb/translation-core": "file:../translation-core",
+    "@stwb/compiler-core": "file:../compiler-core",
+    "@stwb/task-protocol": "file:../task-protocol"
+  },
+  "devDependencies": {
+    "vite": "7.3.7",
+    "vitest": "3.2.7"
+  }
+}

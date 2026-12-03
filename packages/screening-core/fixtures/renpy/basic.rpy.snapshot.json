@@ -1,0 +1,14 @@
+{
+  "translationUnitCount": 1,
+  "protectedPlaceholderCount": 18,
+  "unknownSegmentCount": 4,
+  "sourceKeys": [
+    "T1"
+  ],
+  "labels": {
+    "PROTECTED": 14,
+    "UNKNOWN": 4,
+    "ENTITY": 1,
+    "TEXT": 1
+  }
+}

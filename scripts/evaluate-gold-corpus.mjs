@@ -1,0 +1,9 @@
+import fs from "node:fs";
+import path from "node:path";
+const file=path.resolve("benchmarks/gold-corpus/samples.jsonl");
+const rows=fs.readFileSync(file,"utf8").trim().split(/\r?\n/).filter(Boolean).map((line,index)=>{try{return JSON.parse(line)}catch(error){throw new Error(`JSONL line ${index+1}: ${error.message}`)}});
+const required=["id","project","documentId","line","expected","text","start","end","tags"],allowed=new Set(["TEXT","COMMAND","RESOURCE","ENTITY","COMMENT","AMBIGUOUS"]),ids=new Set(),errors=[];
+for(const row of rows){for(const key of required)if(!(key in row))errors.push(`${row.id||"unknown"}: missing ${key}`);if(ids.has(row.id))errors.push(`${row.id}: duplicate id`);ids.add(row.id);if(!allowed.has(row.expected))errors.push(`${row.id}: invalid expected ${row.expected}`);if(!Array.isArray(row.tags))errors.push(`${row.id}: tags must be array`);if(!Number.isInteger(row.start)||!Number.isInteger(row.end)||row.start<0||row.end<row.start||row.end>row.line.length)errors.push(`${row.id}: invalid offsets`);if(row.text&&row.line.slice(row.start,row.end)!==row.text)errors.push(`${row.id}: span mismatch got=${JSON.stringify(row.line.slice(row.start,row.end))}`);}
+const byClass=Object.fromEntries([...allowed].map(label=>[label,rows.filter(row=>row.expected===label).length]));const byProject=Object.fromEntries([...new Set(rows.map(row=>row.project))].map(project=>[project,rows.filter(row=>row.project===project).length]));
+const report={schema:"stwb.gold-corpus-report.v1",ok:errors.length===0,samples:rows.length,documents:new Set(rows.map(row=>`${row.project}:${row.documentId}`)).size,byClass,byProject,errors};
+fs.mkdirSync("verify-results",{recursive:true});fs.writeFileSync("verify-results/gold-corpus-structure.json",JSON.stringify(report,null,2)+"\n");console.log(JSON.stringify(report,null,2));if(errors.length)process.exit(1);

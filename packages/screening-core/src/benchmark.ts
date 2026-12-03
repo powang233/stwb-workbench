@@ -1,0 +1,4 @@
+import { performance } from "node:perf_hooks";
+import { detectMetadata } from "./io/document.js";
+import { screenDocument } from "./pipeline.js";
+const lines=Number(process.argv[2]??100_000);const unit='@talk name="夏树" text="今日は寒い。\\n帰りたい。"\n';const text=unit.repeat(lines);globalThis.gc?.();const before=process.memoryUsage().heapUsed;const started=performance.now();const pkg=screenDocument({text,metadata:detectMetadata(text)},{minAutoConfidence:.2,maxFileChars:text.length+1,maxSegments:lines*20,maxHardSpans:lines*20});const elapsed=performance.now()-started;const after=process.memoryUsage().heapUsed;console.log(JSON.stringify({chars:text.length,lines,segments:pkg.segments.length,units:pkg.translationUnits.length,elapsedMs:Number(elapsed.toFixed(1)),heapDeltaMB:Number(((after-before)/1048576).toFixed(1))},null,2));
